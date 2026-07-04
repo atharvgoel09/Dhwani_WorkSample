@@ -92,7 +92,7 @@ export default function Navbar() {
                     href={isExternal ? `/${link.href}` : link.href}
                     onClick={(e) => {
                       if (!isExternal) {
-                        handleNavClick(e as any, link.href);
+                        handleNavClick(e, link.href);
                       }
                     }}
                     className="group relative text-xs tracking-[0.15em] uppercase text-[#2D2D2D]/70 hover:text-[#2D2D2D] transition-colors duration-300 font-poppins font-medium"
@@ -158,7 +158,7 @@ export default function Navbar() {
 
             {/* Nav Links */}
             <div className="relative z-10 flex flex-col items-center justify-center h-full gap-8">
-              {NAV_LINKS.map((link, i) => {
+              {NAV_LINKS.map((link) => {
                 const isExternal = pathname !== '/';
                 return (
                   <Link
@@ -166,7 +166,7 @@ export default function Navbar() {
                     href={isExternal ? `/${link.href}` : link.href}
                     onClick={(e) => {
                       if (!isExternal) {
-                        handleNavClick(e as any, link.href);
+                        handleNavClick(e, link.href);
                       } else {
                         setMobileOpen(false);
                       }
